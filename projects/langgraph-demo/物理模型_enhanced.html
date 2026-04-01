@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物理模型指导文档 - 技术文档</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+        
+        h1 { 
+            font-size: 2em; 
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.3em;
+        }
+        
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: "SFMono-Regular", Consolas, monospace;
+        }
+        
+        code {
+            background-color: #f1f3f4;
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, monospace;
+        }
+        
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1em 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        blockquote {
+            margin: 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 0.25em solid #dfe2e5;
+            background-color: #f8f9fa;
+            padding: 1em;
+        }
+    </style>
+    
+    <!-- MathJax 配置 - 增强版 -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                packages: {'[+]': ['ams']}
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            startup: {
+                ready: () => {
+                    console.log('MathJax is loaded, but not yet initialized');
+                    MathJax.startup.defaultReady();
+                    console.log('MathJax is initialized, and the initial typeset is queued');
+                }
+            }
+        };
+    </script>
+</head>
+<body>
+    <p>物理问题的背景描述<br />
+空间中存在一个散射体$$D$$，需要求出这个散射体的内部介电常数$$\epsilon_0\epsilon_r(\mathbf{r})$$分布。采用一个完全已知的入射场$$\mathbf {E^i}(\mathbf r)$$去照射这个散射体$$D$$，散射体内会产生感应源$$\mathbf {J}<em>{ind}(\mathbf r)=-i\omega(\epsilon_r(\mathbf{r})-1)\epsilon_0\mathbf E(\mathbf r)$$，感应源会产生（可以看作在真空中传播的）散射场$$\mathbf {E^s}(\mathbf r)$$，散射场$$\mathbf {E^s}(\mathbf r)$$+入射场$$\mathbf {E^i}(\mathbf r)$$就是全场$$\mathbf {E}(\mathbf r)$$。<br />
+采用接受天线测量包围这个散射体的闭合曲面$$\Omega$$上的电场$$\mathbf {E}</em>{obs}(\mathbf r)\vert_{\mathbf r \in \Omega}$$和磁场$$\mathbf {H}<em>{obs}(\mathbf r)\vert</em>{\mathbf r \in \Omega}$$，通过闭合曲面上的散射电场$$\mathbf {E}^s_{obs}(\mathbf r)\vert_{\mathbf r \in \Omega}$$和散射磁场$$\mathbf {H}^s_{obs}(\mathbf r)\vert_{\mathbf r \in \Omega}$$，就能获得感应源$$\mathbf {J}<em>{ind}^{obs}(\mathbf r)$$的空间傅立叶变化$$\mathbf {\tilde{J}}</em>{ind}^{obs}(\mathbf k)$$在光锥横向分量上的部分$$[\overline{ \overline{I}}-\hat k \hat k]\mathbf {\tilde{J}}<em>{ind}^{obs}(\mathbf k) \bigg\vert</em>{|\mathbf k|=\omega/c}$$。<br />
+$$对|\mathbf k|=\omega/c的波矢\mathbf k$$<br />
+$$\boxed{-i\omega\mu_0[\overline{ \overline{I}}-\hat k \hat k]\mathbf {\tilde{J}}<em>{ind}^{obs}(\mathbf k) =\iint\limits</em>{\Omega} e^{-i\mathbf{k}\mathbf r} \hat{n} \cdot \bigg{ i\omega\mu_0\left[ I - \hat k \hat k  \right] \times \mathbf {H}^s_{obs}(\mathbf r) <br />
+ - \mathbf {E}^s_{obs}(\mathbf r) \times \left[i\mathbf k \times   \overline {\overline I}\right]  \bigg} \, dS}$$<br />
+我们先设计一个电磁正演算法（EM Solver，后简称ES），通过输入入射电磁场$$\mathbf {E^s}(\mathbf r)$$与假设的介电分布$$\epsilon_r^{hyp}(\mathbf{r})$$就能获得电场全场$$\mathbf {E}<em>{hyp}(\mathbf r)$$的分布。然后再通过这个全场的分布$$\mathbf {E}</em>{hyp}(\mathbf r)$$配合介电分布$$\epsilon_r^{hyp}(\mathbf{r})$$来获得假设介电分布下的感应源$$\mathbf {J}^{hyp}<em>{ind}(\mathbf r)$$。<br />
+然后把假设的感应源也做空间傅立叶变化$$\mathbf {\tilde{J}}^{hyp}</em>{ind}(\mathbf k)$$，也取出光锥壳面的横向分量$$[\overline{ \overline{I}}-\hat k \hat k]\mathbf {\tilde{J}}^{hyp}<em>{ind}(\mathbf k) \bigg\vert</em>{|\mathbf k|=\omega/c}$$，然后和计算值$$[\overline{ \overline{I}}-\hat k \hat k]\mathbf {\tilde{J}}^{obs}<em>{ind}(\mathbf k) \bigg\vert</em>{|\mathbf k|=\omega/c}$$进行对比，发现与计算值不同的话，就根据介电调整算法（Permittivity Optimization Solver，下称POS）调整假设的介电分布$$\epsilon_r^{hyp}(\mathbf{r})$$，直到假设的感应源的空间傅立叶变化的光锥横向分量和真值相同，就算找到了内部的介电分布$$\epsilon_r^{truth}(\mathbf{r})$$。</p>
+    
+    <!-- 确保 MathJax 在页面加载后重新处理 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typesetPromise().then(() => {
+                    console.log('MathJax 渲染完成');
+                }).catch((err) => {
+                    console.log('MathJax 渲染出错:', err);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
