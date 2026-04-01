@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Dev Skill 演示</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+            secondary: '#8b5cf6',
+            accent: '#ec4899',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.4; }
+    }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-pulse-slow { animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-[#0f0f23] via-[#1a1a2e] to-[#16213e] min-h-screen text-white">
+  
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] animate-pulse-slow"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[128px] animate-pulse-slow" style="animation-delay: 2s"></div>
+      <div class="absolute top-1/2 right-1/3 w-64 h-64 bg-accent/10 rounded-full blur-[100px] animate-float"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2L2 7l8 5 8-5-8-5zM2 17l8 5 8-5M2 12l8 5 8-5"/></svg>
+        <span class="text-sm text-gray-300">frontend-dev Skill 演示</span>
+      </div>
+      
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        <span class="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">构建震撼的</span>
+        <br>
+        <span class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">前端体验</span>
+      </h1>
+      
+      <p class="text-xl md:text-2xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+        融合高级 UI 设计、电影级动画、AI 生成媒体<br>打造让人印象深刻的产品页面
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="this.style.transform='scale(1.05)'" class="px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-xl font-semibold text-lg flex items-center justify-center gap-2 hover:shadow-[0_0_30px_rgba(99,102,241,0.5)] transition-all cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          开始探索
+        </button>
+        <button class="px-8 py-4 bg-white/5 border border-white/20 rounded-xl font-semibold text-lg flex items-center justify-center gap-2 hover:bg-white/10 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          了解更多
+        </button>
+      </div>
+      
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 animate-bounce">
+        <span class="text-sm">向下滚动</span>
+        <div class="w-6 h-10 border-2 border-gray-600 rounded-full flex justify-center pt-2">
+          <div class="w-1.5 h-3 bg-gray-500 rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section class="py-24 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <span class="bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">核心技术能力</span>
+        </h2>
+        <p class="text-xl text-gray-400 max-w-2xl mx-auto">前端开发所需的全部工具和最佳实践</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="group p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all hover:-translate-y-2 cursor-pointer">
+          <div class="inline-flex p-3 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">精致设计</h3>
+          <p class="text-gray-400 leading-relaxed">现代 UI 设计原则，专业的视觉层次和间距系统</p>
+          <div class="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-pink-500 to-rose-500 w-0 group-hover:w-full transition-all duration-500 rounded-b-2xl"></div>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="group p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all hover:-translate-y-2 cursor-pointer">
+          <div class="inline-flex p-3 rounded-xl bg-gradient-to-br from-violet-500 to-purple-500 mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">电影级动画</h3>
+          <p class="text-gray-400 leading-relaxed">Framer Motion + GSAP，打造流畅的交互动效</p>
+          <div class="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-violet-500 to-purple-500 w-0 group-hover:w-full transition-all duration-500 rounded-b-2xl"></div>
+        </div>
+        
+        <!-- Feature 3 -->
+        <div class="group p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all hover:-translate-y-2 cursor-pointer">
+          <div class="inline-flex p-3 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">AI 媒体生成</h3>
+          <p class="text-gray-400 leading-relaxed">集成 MiniMax API，一键生成图片、视频、音频</p>
+          <div class="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 w-0 group-hover:w-full transition-all duration-500 rounded-b-2xl"></div>
+        </div>
+        
+        <!-- Feature 4 -->
+        <div class="group p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all hover:-translate-y-2 cursor-pointer">
+          <div class="inline-flex p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-green-500 mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">现代技术栈</h3>
+          <p class="text-gray-400 leading-relaxed">React/Next.js + Tailwind CSS + TypeScript</p>
+          <div class="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-emerald-500 to-green-500 w-0 group-hover:w-full transition-all duration-500 rounded-b-2xl"></div>
+        </div>
+        
+        <!-- Feature 5 -->
+        <div class="group p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all hover:-translate-y-2 cursor-pointer">
+          <div class="inline-flex p-3 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">组件化架构</h3>
+          <p class="text-gray-400 leading-relaxed">可复用组件，清晰的代码组织结构</p>
+          <div class="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-amber-500 to-orange-500 w-0 group-hover:w-full transition-all duration-500 rounded-b-2xl"></div>
+        </div>
+        
+        <!-- Feature 6 -->
+        <div class="group p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all hover:-translate-y-2 cursor-pointer">
+          <div class="inline-flex p-3 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-500 mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">性能优先</h3>
+          <p class="text-gray-400 leading-relaxed">GPU 加速动画，懒加载优化，首屏加载 < 1s</p>
+          <div class="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-500 w-0 group-hover:w-full transition-all duration-500 rounded-b-2xl"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Stats Section -->
+  <section class="py-24 px-4 bg-gradient-to-b from-transparent via-primary/5 to-transparent">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">令人信赖的数据</span>
+        </h2>
+        <p class="text-xl text-gray-400">来自真实项目的性能指标</p>
+      </div>
+      
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent" id="stat1">0</div>
+          <div class="inline-flex p-2 rounded-lg bg-white/5 mb-2 justify-center">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <p class="text-gray-400">活跃开发者</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent" id="stat2">0%</div>
+          <div class="inline-flex p-2 rounded-lg bg-white/5 mb-2 justify-center">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          </div>
+          <p class="text-gray-400">客户满意度</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent" id="stat3">0ms</div>
+          <div class="inline-flex p-2 rounded-lg bg-white/5 mb-2 justify-center">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <p class="text-gray-400">平均响应时间</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent" id="stat4">0%</div>
+          <div class="inline-flex p-2 rounded-lg bg-white/5 mb-2 justify-center">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </div>
+          <p class="text-gray-400">转化率提升</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Section -->
+  <section class="py-24 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="relative p-8 md:p-12 rounded-3xl overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-secondary/20 to-accent/20 rounded-3xl backdrop-blur-xl"></div>
+        <div class="absolute inset-[1px] bg-gradient-to-br from-white/10 to-transparent rounded-3xl"></div>
+        
+        <div class="relative z-10 text-center">
+          <div class="inline-flex p-3 rounded-full bg-gradient-to-r from-primary to-secondary mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </div>
+          
+          <h2 class="text-3xl md:text-5xl font-bold mb-4">
+            <span class="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">准备好开始了？</span>
+          </h2>
+          
+          <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">加入 thousands+ 开发者，使用 frontend-dev Skill 构建下一代 Web 应用</p>
+          
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button class="group px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-xl font-semibold text-lg flex items-center justify-center gap-2 hover:shadow-[0_0_40px_rgba(99,102,241,0.6)] transition-all cursor-pointer">
+              立即开始
+              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+            <button class="px-8 py-4 bg-white/10 border border-white/20 rounded-xl font-semibold text-lg flex items-center justify-center gap-2 hover:bg-white/20 transition-colors cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              关注项目
+            </button>
+          </div>
+          
+          <div class="mt-12 flex justify-center gap-2 opacity-50">
+            <div class="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-secondary animate-bounce"></div>
+            <div class="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-secondary animate-bounce" style="animation-delay: 0.1s"></div>
+            <div class="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-secondary animate-bounce" style="animation-delay: 0.2s"></div>
+            <div class="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-secondary animate-bounce" style="animation-delay: 0.3s"></div>
+            <div class="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-secondary animate-bounce" style="animation-delay: 0.4s"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <footer class="py-8 text-center text-gray-400 border-t border-white/10">
+    <p>Powered by frontend-dev Skill</p>
+  </footer>
+  
+  <script>
+    // 数字滚动动画
+    function animateValue(id, start, end, suffix, duration) {
+      const obj = document.getElementById(id);
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const value = Math.floor(progress * (end - start) + start);
+        obj.textContent = value.toLocaleString() + suffix;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+    
+    // 当元素进入视口时触发动画
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateValue('stat1', 0, 10000, '+', 2000);
+          animateValue('stat2', 0, 98, '%', 2000);
+          animateValue('stat3', 0, 50, 'ms', 2000);
+          animateValue('stat4', 0, 300, '%', 2000);
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    observer.observe(document.getElementById('stat1'));
+  </script>
+</body>
+</html>

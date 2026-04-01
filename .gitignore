@@ -3,3 +3,6 @@ venv/
 __pycache__/
 *.pyc
 .DS_Store
+
+# MiniMax Skills (独立仓库，需要时单独克隆)
+skills/
